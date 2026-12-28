@@ -30,7 +30,7 @@ class GlobeErrorBoundary extends React.Component {
 const GlobeContainer = styled.div`
   position: relative;
   width: 100%;
-  height: clamp(320px, 52vh, 480px);
+  height: clamp(270px, 46vh, 480px);
   border-radius: var(--radius-lg);
   overflow: hidden;
   background: radial-gradient(circle at 50% 45%, #0e1d49 0%, #050a1e 75%);
@@ -241,6 +241,23 @@ export function EarthGlobeCanvas({
 }) {
   const { t } = useTranslation();
   const webglSupported = useWebGLSupport();
+  const [isMobile, setIsMobile] = useState(
+    () => (typeof window !== 'undefined' ? window.innerWidth < 768 : false)
+  );
+  const [isTabActive, setIsTabActive] = useState(
+    () => (typeof document !== 'undefined' ? document.visibilityState === 'visible' : true)
+  );
+
+  useEffect(() => {
+    const onResize = () => setIsMobile(window.innerWidth < 768);
+    const onVis = () => setIsTabActive(document.visibilityState === 'visible');
+    window.addEventListener('resize', onResize);
+    document.addEventListener('visibilitychange', onVis);
+    return () => {
+      window.removeEventListener('resize', onResize);
+      document.removeEventListener('visibilitychange', onVis);
+    };
+  }, []);
 
   const mergedMarkers = useMemo(() => {
     if (!selectedLocation) return markers;
@@ -276,9 +293,13 @@ export function EarthGlobeCanvas({
     <GlobeErrorBoundary fallback={fallbackUI}>
       <GlobeContainer>
         <Canvas
-          dpr={[1, 1.5]}
-          camera={{ position: [0, 1.4, 5.2], fov: 44 }}
-          gl={{ powerPreference: 'high-performance', antialias: true }}
+          frameloop={isTabActive ? 'always' : 'demand'}
+          dpr={isMobile ? [1, 1.25] : [1, 1.5]}
+          camera={{ position: [0, 1.4, isMobile ? 5.9 : 5.2], fov: 44 }}
+          gl={{
+            powerPreference: isMobile ? 'low-power' : 'high-performance',
+            antialias: !isMobile,
+          }}
         >
           <GlobeScene
             selectedLocation={selectedLocation}

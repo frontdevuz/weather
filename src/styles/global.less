@@ -81,6 +81,11 @@ select {
 .weatherly-glass {
   .glass-surface();
   transition: transform 0.22s ease, border-color 0.22s ease, background-color 0.22s ease, box-shadow 0.22s ease;
+
+  @media (max-width: 640px) {
+    backdrop-filter: blur(10px) saturate(135%);
+    -webkit-backdrop-filter: blur(10px) saturate(135%);
+  }
 }
 
 .weatherly-scroll-row {
@@ -109,6 +114,11 @@ select {
 @media (max-width: 640px) {
   html {
     font-size: 15px;
+  }
+
+  .weatherly-scroll-row {
+    gap: 0.55rem;
+    padding-bottom: 0.4rem;
   }
 }
 

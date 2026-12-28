@@ -34,15 +34,16 @@ const HeaderBar = styled.header`
 const HeaderInner = styled.div`
   max-width: 1440px;
   margin: 0 auto;
-  padding: 0.7rem max(0.9rem, env(safe-area-inset-right)) 0.7rem max(0.9rem, env(safe-area-inset-left));
+  padding: 0.62rem max(0.75rem, env(safe-area-inset-right)) 0.62rem max(0.75rem, env(safe-area-inset-left));
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 0.65rem 0.85rem;
+  gap: 0.55rem 0.65rem;
 
   @media (min-width: 768px) {
     padding: 0.75rem 1.25rem;
+    gap: 0.65rem 0.85rem;
   }
 `;
 
@@ -79,7 +80,7 @@ const BrandLink = styled(NavLink)`
   }
 
   .brand-name {
-    font-size: 1.05rem;
+    font-size: clamp(0.94rem, 3.6vw, 1.05rem);
     font-weight: 800;
     letter-spacing: 0.08em;
     background: linear-gradient(120deg, #38bdf8, #a855f7);
@@ -139,8 +140,12 @@ const StyledNavLink = styled(NavLink)`
 const ControlsGroup = styled.div`
   display: flex;
   align-items: center;
-  gap: 0.45rem;
+  gap: 0.4rem;
   flex-shrink: 0;
+
+  @media (max-width: 420px) {
+    gap: 0.3rem;
+  }
 `;
 
 const CompactSelect = styled.select`
@@ -148,10 +153,15 @@ const CompactSelect = styled.select`
   color: ${({ theme }) => theme.colors.textPrimary};
   border: 1px solid ${({ theme }) => theme.colors.border};
   border-radius: 999px;
-  padding: 0.4rem 0.65rem;
-  font-size: 0.8rem;
+  padding: 0.4rem 0.62rem;
+  font-size: 0.78rem;
   font-weight: 600;
   cursor: pointer;
+
+  @media (max-width: 420px) {
+    padding: 0.32rem 0.48rem;
+    font-size: 0.74rem;
+  }
 `;
 
 const CircleButton = styled.button`
@@ -170,6 +180,11 @@ const CircleButton = styled.button`
   &:hover {
     border-color: ${({ theme }) => theme.colors.accentBlue};
   }
+
+  @media (max-width: 420px) {
+    width: 33px;
+    height: 33px;
+  }
 `;
 
 const MobileMenuBtn = styled(CircleButton)`
@@ -179,7 +194,7 @@ const MobileMenuBtn = styled(CircleButton)`
 `;
 
 const MobileDrawer = styled.nav`
-  padding: 0.75rem 1.25rem 1rem;
+  padding: 0.75rem max(1rem, env(safe-area-inset-right)) 1rem max(1rem, env(safe-area-inset-left));
   display: flex;
   flex-direction: column;
   gap: 0.35rem;
@@ -193,13 +208,14 @@ const MobileDrawer = styled.nav`
 const StatusStrip = styled.div`
   background: ${({ $warn }) => ($warn ? 'rgba(245, 158, 11, 0.16)' : 'rgba(56, 189, 248, 0.14)')};
   border-top: 1px solid ${({ theme }) => theme.colors.border};
-  padding: 0.4rem 1.25rem;
+  padding: 0.4rem max(0.85rem, env(safe-area-inset-right)) 0.4rem max(0.85rem, env(safe-area-inset-left));
   font-size: 0.8rem;
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 0.75rem;
+  gap: 0.6rem;
   flex-wrap: wrap;
+  text-align: center;
 `;
 
 export function Navbar() {

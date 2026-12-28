@@ -18,6 +18,7 @@ import { WeatherIcon } from '../common/WeatherIcon.jsx';
 
 const HourCard = styled.button`
   flex: 0 0 106px;
+  scroll-snap-align: start;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -36,18 +37,24 @@ const HourCard = styled.button`
     transform: translateY(-2px);
     border-color: ${({ theme }) => theme.colors.accentBlue};
   }
+
+  @media (max-width: 480px) {
+    flex: 0 0 92px;
+    padding: 0.72rem 0.5rem;
+    gap: 0.35rem;
+  }
 `;
 
 const DetailStrip = styled.div`
   margin-top: 0.85rem;
-  padding: 0.75rem 1rem;
+  padding: 0.72rem 0.9rem;
   border-radius: var(--radius-md);
   background: ${({ theme }) => theme.colors.bgElevated};
   border: 1px solid ${({ theme }) => theme.colors.border};
   display: flex;
   flex-wrap: wrap;
-  gap: 1rem;
-  font-size: 0.84rem;
+  gap: 0.55rem 0.95rem;
+  font-size: 0.82rem;
   color: ${({ theme }) => theme.colors.textSecondary};
 `;
 

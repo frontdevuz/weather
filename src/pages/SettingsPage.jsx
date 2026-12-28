@@ -38,6 +38,10 @@ const NumInput = styled.input`
   background: ${({ theme }) => theme.colors.bgElevated};
   color: ${({ theme }) => theme.colors.textPrimary};
   border: 1px solid ${({ theme }) => theme.colors.border};
+
+  @media (max-width: 640px) {
+    font-size: 16px;
+  }
 `;
 
 const SelectControl = styled.select`
@@ -46,6 +50,11 @@ const SelectControl = styled.select`
   background: ${({ theme }) => theme.colors.bgElevated};
   color: ${({ theme }) => theme.colors.textPrimary};
   border: 1px solid ${({ theme }) => theme.colors.border};
+  max-width: 100%;
+
+  @media (max-width: 640px) {
+    font-size: 16px;
+  }
 `;
 
 export function SettingsPage() {
@@ -71,7 +80,7 @@ export function SettingsPage() {
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
       <div>
-        <h1 style={{ margin: '0 0 0.25rem', fontSize: '1.65rem' }}>{t('settings.title')}</h1>
+        <h1 style={{ margin: '0 0 0.25rem', fontSize: 'clamp(1.32rem, 4.5vw, 1.65rem)' }}>{t('settings.title')}</h1>
         <p style={{ margin: 0, opacity: 0.78, fontSize: '0.92rem' }}>{t('settings.subtitle')}</p>
       </div>
 
@@ -86,7 +95,7 @@ export function SettingsPage() {
 
           <FieldRow>
             <span>{t('settings.language')}</span>
-            <div style={{ display: 'flex', gap: '0.4rem' }}>
+            <div style={{ display: 'flex', gap: '0.4rem', flexWrap: 'wrap' }}>
               {[
                 { code: 'en', label: 'English' },
                 { code: 'uz', label: "O‘zbek" },
@@ -125,7 +134,7 @@ export function SettingsPage() {
             <SectionTitle>
               <Ruler size={18} /> {t('settings.units')}
             </SectionTitle>
-            <div style={{ display: 'flex', gap: '0.4rem' }}>
+            <div style={{ display: 'flex', gap: '0.4rem', flexWrap: 'wrap' }}>
               <PillButton
                 type="button"
                 $size="sm"
@@ -301,6 +310,9 @@ export function SettingsPage() {
             <strong style={{ fontSize: '1.05rem' }}>{t('footer.author')}</strong>
             <div style={{ fontSize: '0.84rem', opacity: 0.78, marginTop: '0.15rem' }}>
               {t('settings.authorRole')}
+            </div>
+            <div style={{ fontSize: '0.78rem', opacity: 0.7, marginTop: '0.2rem' }}>
+              © {new Date().getFullYear()} {t('footer.author')}. {t('footer.copyright')}
             </div>
           </div>
           <a

@@ -4,7 +4,13 @@ import { validateForecastResponse } from '../responseValidators.js';
 
 const FORECAST_BASE_URL = 'https://api.open-meteo.com/v1/forecast';
 
-export async function fetchForecast({ latitude, longitude, forecastDays = 7, signal } = {}) {
+export async function fetchForecast({
+  latitude,
+  longitude,
+  forecastDays = 7,
+  signal,
+  forceRefresh = false,
+} = {}) {
   const coords = normalizeCoordinates(latitude, longitude);
   const clampedDays = Math.min(16, Math.max(1, Number(forecastDays) || 7));
 
@@ -75,7 +81,8 @@ export async function fetchForecast({ latitude, longitude, forecastDays = 7, sig
   return fetchWithResilience(FORECAST_BASE_URL, params, {
     signal,
     cacheKey: `forecast:${coords.latitude}:${coords.longitude}:${clampedDays}`,
-    ttlMs: 10 * 60 * 1000,
+    ttlMs: 60 * 1000,
+    forceRefresh,
     validator: validateForecastResponse,
   });
 }

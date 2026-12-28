@@ -4,7 +4,13 @@ import { validateAirQualityResponse } from '../responseValidators.js';
 
 const AIR_QUALITY_URL = 'https://air-quality-api.open-meteo.com/v1/air-quality';
 
-export async function fetchAirQuality({ latitude, longitude, forecastDays = 3, signal } = {}) {
+export async function fetchAirQuality({
+  latitude,
+  longitude,
+  forecastDays = 3,
+  signal,
+  forceRefresh = false,
+} = {}) {
   const coords = normalizeCoordinates(latitude, longitude);
 
   return fetchWithResilience(
@@ -49,7 +55,8 @@ export async function fetchAirQuality({ latitude, longitude, forecastDays = 3, s
     {
       signal,
       cacheKey: `aqi:${coords.latitude}:${coords.longitude}:${forecastDays}`,
-      ttlMs: 15 * 60 * 1000,
+      ttlMs: 2 * 60 * 1000,
+      forceRefresh,
       validator: validateAirQualityResponse,
     }
   );

@@ -18,6 +18,7 @@ export function WeatherProvider({ children }) {
   const [geoState, setGeoState] = useState({ loading: false, error: null });
   const [swUpdateAvailable, setSwUpdateAvailable] = useState(false);
   const geoAutoAttemptedRef = useRef(false);
+  const forceRefreshRef = useRef(false);
 
   const location = prefs.activeLocation;
 
@@ -39,20 +40,46 @@ export function WeatherProvider({ children }) {
 
   const weatherQuery = useQuery({
     queryKey: queryKeys.forecast(location.latitude, location.longitude, forecastDays),
-    queryFn: ({ signal }) =>
-      fetchUnifiedWeatherBundle({
+    queryFn: ({ signal }) => {
+      const forceRefresh = forceRefreshRef.current;
+      forceRefreshRef.current = false;
+      return fetchUnifiedWeatherBundle({
         location,
         forecastDays,
         signal,
-      }),
-    staleTime: 2 * 60 * 1000,
+        forceRefresh,
+      });
+    },
+    staleTime: 60 * 1000,
     gcTime: 60 * 60 * 1000,
-    refetchInterval: 5 * 60 * 1000,
+    refetchInterval: 2 * 60 * 1000,
     refetchIntervalInBackground: false,
     refetchOnReconnect: true,
     refetchOnWindowFocus: true,
     retry: 1,
   });
+
+  const { refetch: rawRefetch } = weatherQuery;
+
+  const refetchLive = useCallback(() => {
+    forceRefreshRef.current = true;
+    return rawRefetch();
+  }, [rawRefetch]);
+
+  // Refresh immediately when user returns to the tab/app on mobile or desktop
+  useEffect(() => {
+    const onVisibilityChange = () => {
+      if (document.visibilityState === 'visible' && navigator.onLine) {
+        const fetchedAt = weatherQuery.data?.meta?.fetchedAt;
+        const ageMs = fetchedAt ? Date.now() - Date.parse(fetchedAt) : Infinity;
+        if (ageMs > 60 * 1000) {
+          rawRefetch();
+        }
+      }
+    };
+    document.addEventListener('visibilitychange', onVisibilityChange);
+    return () => document.removeEventListener('visibilitychange', onVisibilityChange);
+  }, [rawRefetch, weatherQuery.data?.meta?.fetchedAt]);
 
   const selectLocation = useCallback(
     (nextLocation, { recordRecent = true } = {}) => {
@@ -200,7 +227,7 @@ export function WeatherProvider({ children }) {
       isFetching: weatherQuery.isFetching,
       isError: weatherQuery.isError,
       error: weatherQuery.error,
-      refetch: weatherQuery.refetch,
+      refetch: refetchLive,
       isOnline,
       geoState,
       detectCurrentLocation,
@@ -216,7 +243,7 @@ export function WeatherProvider({ children }) {
       weatherQuery.isFetching,
       weatherQuery.isError,
       weatherQuery.error,
-      weatherQuery.refetch,
+      refetchLive,
       isOnline,
       geoState,
       detectCurrentLocation,

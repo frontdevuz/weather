@@ -21,6 +21,23 @@ const StyleTabs = styled.div`
   flex-wrap: wrap;
   gap: 0.45rem;
   margin-bottom: 1rem;
+
+  @media (max-width: 640px) {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding-bottom: 0.3rem;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+
+    &::-webkit-scrollbar {
+      display: none;
+    }
+
+    button {
+      flex-shrink: 0;
+      white-space: nowrap;
+    }
+  }
 `;
 
 const SummaryBox = styled.div`
@@ -48,11 +65,17 @@ const ItemsGrid = styled.div`
 
 const ItemCard = styled.article`
   display: flex;
-  gap: 0.85rem;
-  padding: 0.9rem;
+  gap: 0.8rem;
+  padding: 0.85rem;
   border-radius: var(--radius-md);
   background: ${({ theme }) => theme.colors.bgElevated};
   border: 1px solid ${({ theme }) => theme.colors.border};
+  min-width: 0;
+
+  @media (max-width: 360px) {
+    flex-direction: column;
+    align-items: flex-start;
+  }
 `;
 
 const VisualFrame = styled.div`

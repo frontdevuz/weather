@@ -1,6 +1,6 @@
 import { OrbitControls } from '@react-three/drei';
 import { Canvas, useFrame } from '@react-three/fiber';
-import { useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import styled from 'styled-components';
 import { useWebGLSupport } from '../../hooks/useWebGLSupport.js';
@@ -8,7 +8,7 @@ import { ClothingIllustration } from '../common/ClothingIllustration.jsx';
 
 const StageBox = styled.div`
   width: 100%;
-  height: 330px;
+  height: clamp(240px, 42vw, 330px);
   border-radius: var(--radius-lg);
   overflow: hidden;
   background: radial-gradient(circle at 50% 35%, rgba(56, 189, 248, 0.16), rgba(8, 13, 36, 0.85));
@@ -118,6 +118,23 @@ function MannequinRig({ items = [], reducedMotion = false }) {
 export function VirtualWardrobe3D({ items = [], reducedMotion = false }) {
   const { t } = useTranslation();
   const webgl = useWebGLSupport();
+  const [isMobile, setIsMobile] = useState(
+    () => (typeof window !== 'undefined' ? window.innerWidth < 768 : false)
+  );
+  const [isTabActive, setIsTabActive] = useState(
+    () => (typeof document !== 'undefined' ? document.visibilityState === 'visible' : true)
+  );
+
+  useEffect(() => {
+    const onResize = () => setIsMobile(window.innerWidth < 768);
+    const onVis = () => setIsTabActive(document.visibilityState === 'visible');
+    window.addEventListener('resize', onResize);
+    document.addEventListener('visibilitychange', onVis);
+    return () => {
+      window.removeEventListener('resize', onResize);
+      document.removeEventListener('visibilitychange', onVis);
+    };
+  }, []);
 
   if (!webgl) {
     return (
@@ -136,7 +153,15 @@ export function VirtualWardrobe3D({ items = [], reducedMotion = false }) {
 
   return (
     <StageBox aria-label={t('outfit.wardrobeTitle')}>
-      <Canvas camera={{ position: [0, 0.9, 3.3], fov: 44 }}>
+      <Canvas
+        frameloop={!reducedMotion && isTabActive ? 'always' : 'demand'}
+        dpr={isMobile ? [1, 1.25] : [1, 1.5]}
+        camera={{ position: [0, 0.9, 3.3], fov: 44 }}
+        gl={{
+          powerPreference: isMobile ? 'low-power' : 'high-performance',
+          antialias: !isMobile,
+        }}
+      >
         <ambientLight intensity={0.85} />
         <directionalLight position={[3, 5, 4]} intensity={1.4} />
         <pointLight position={[-3, 2, -2]} intensity={0.8} color="#a855f7" />

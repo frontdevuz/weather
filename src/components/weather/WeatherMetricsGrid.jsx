@@ -36,10 +36,11 @@ const Grid = styled.div`
 `;
 
 const MetricTile = styled(GlassCard)`
-  padding: 0.85rem 0.9rem;
+  padding: 0.8rem 0.82rem;
   display: flex;
   flex-direction: column;
-  gap: 0.4rem;
+  gap: 0.35rem;
+  min-width: 0;
 
   @media (min-width: 720px) {
     padding: 1rem 1.1rem;
@@ -79,24 +80,31 @@ const SunDot = styled.span`
 const MetricLabel = styled.div`
   display: flex;
   align-items: center;
-  gap: 0.45rem;
-  font-size: 0.78rem;
+  gap: 0.35rem;
+  font-size: clamp(0.68rem, 2.5vw, 0.78rem);
   font-weight: 600;
   color: ${({ theme }) => theme.colors.textMuted};
   text-transform: uppercase;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.03em;
+  overflow-wrap: anywhere;
+
+  svg {
+    flex-shrink: 0;
+  }
 `;
 
 const MetricValue = styled.div`
-  font-size: 1.38rem;
+  font-size: clamp(1.08rem, 4.4vw, 1.38rem);
   font-weight: 800;
   letter-spacing: -0.02em;
   color: ${({ theme }) => theme.colors.textPrimary};
+  overflow-wrap: anywhere;
 `;
 
 const MetricSub = styled.div`
-  font-size: 0.8rem;
+  font-size: clamp(0.73rem, 2.6vw, 0.8rem);
   color: ${({ theme }) => theme.colors.textSecondary};
+  overflow-wrap: anywhere;
 `;
 
 export function WeatherMetricsGrid() {

@@ -16,7 +16,7 @@
   "status": {
     "online": "Jonli telemetriya",
     "live": "JONLI",
-    "autoRefresh": "Har 5 daqiqada yangilanadi",
+    "autoRefresh": "Har 2 daqiqada yangilanadi",
     "localTime": "Mahalliy vaqt",
     "offline": "Oflayn rejim",
     "stale": "Keshlangan ma’lumot (eskirgan bo‘lishi mumkin)",
@@ -458,7 +458,8 @@
     "privacy": "Maxfiylik: Koordinatalar faqat ob-havo olish uchun ishlatiladi; shaxsiy kuzatuv amalga oshirilmaydi.",
     "providers": "Manbalar",
     "authorLabel": "Muallif",
-    "author": "Izzatillo Davlatov",
+    "author": "Davlatov Izzatillo",
+    "copyright": "Barcha huquqlar himoyalangan.",
     "sourceCode": "Manba kodi"
   }
 }

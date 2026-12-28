@@ -24,10 +24,17 @@ const DateInput = styled.input`
   border-radius: var(--radius-sm);
   padding: 0.45rem 0.7rem;
   font-size: 0.85rem;
+  max-width: 100%;
+
+  @media (max-width: 640px) {
+    font-size: 16px;
+  }
 `;
 
 const TableWrap = styled.div`
   overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  max-width: 100%;
 `;
 
 const CompareTable = styled.table`
@@ -154,7 +161,7 @@ export function TravelPage() {
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
       <div>
-        <h1 style={{ margin: '0 0 0.25rem', fontSize: '1.65rem' }}>{t('travel.title')}</h1>
+        <h1 style={{ margin: '0 0 0.25rem', fontSize: 'clamp(1.32rem, 4.5vw, 1.65rem)' }}>{t('travel.title')}</h1>
         <p style={{ margin: 0, opacity: 0.78, fontSize: '0.92rem' }}>{t('travel.subtitle')}</p>
       </div>
 
@@ -321,7 +328,7 @@ export function TravelPage() {
             <Globe2 size={18} color="#a855f7" />
             {t('travel.comparisonTitle')}
           </SectionTitle>
-          <div style={{ width: 290 }}>
+          <div style={{ flex: '1 1 240px', maxWidth: 320, width: '100%' }}>
             <GlobalSearch
               onSelectOverride={(city) => addComparisonCity(city)}
               placeholderOverride={t('travel.addCity')}

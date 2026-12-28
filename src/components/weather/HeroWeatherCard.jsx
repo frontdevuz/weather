@@ -29,7 +29,7 @@ const HeroCard = styled(motion.section)`
   position: relative;
   border-radius: var(--radius-xl);
   overflow: hidden;
-  min-height: 300px;
+  min-height: 290px;
   border: 1px solid ${({ theme }) => theme.colors.borderStrong};
   box-shadow: ${({ theme }) => theme.shadows.card};
   display: flex;
@@ -40,6 +40,7 @@ const HeroCard = styled(motion.section)`
   }
 
   @media (max-width: 640px) {
+    min-height: 265px;
     border-radius: var(--radius-lg);
   }
 `;
@@ -66,11 +67,12 @@ const ContentLayer = styled.div`
   position: relative;
   z-index: 2;
   width: 100%;
-  padding: 1.25rem;
+  min-width: 0;
+  padding: 1.05rem;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 1.25rem;
+  gap: 1.1rem;
   color: #f8fafc;
 
   @media (min-width: 768px) {
@@ -84,7 +86,8 @@ const TopRow = styled.div`
   flex-wrap: wrap;
   justify-content: space-between;
   align-items: flex-start;
-  gap: 1rem;
+  gap: 0.8rem 1rem;
+  min-width: 0;
 `;
 
 const LocationTitle = styled.h1`
@@ -127,11 +130,12 @@ const TempBlock = styled.div`
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 0.8rem 1.1rem;
+  gap: 0.65rem 1rem;
+  min-width: 0;
 `;
 
 const BigTemp = styled.div`
-  font-size: clamp(2.9rem, 7vw, 5.2rem);
+  font-size: clamp(2.65rem, 8.5vw, 5.2rem);
   font-weight: 800;
   line-height: 0.95;
   letter-spacing: -0.04em;
@@ -141,14 +145,15 @@ const ConditionBlock = styled.div`
   display: flex;
   flex-direction: column;
   gap: 0.25rem;
+  min-width: 0;
 
   .cond-label {
-    font-size: 1.2rem;
+    font-size: clamp(1.02rem, 3.8vw, 1.2rem);
     font-weight: 700;
   }
 
   .feels-row {
-    font-size: 0.92rem;
+    font-size: clamp(0.82rem, 2.8vw, 0.92rem);
     color: rgba(226, 232, 240, 0.9);
   }
 `;

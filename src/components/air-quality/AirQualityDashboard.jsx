@@ -55,21 +55,23 @@ const PollutantsGrid = styled.div`
 `;
 
 const PollutantItem = styled.div`
-  padding: 0.7rem 0.85rem;
+  padding: 0.65rem 0.72rem;
   border-radius: var(--radius-sm);
   background: ${({ theme }) => theme.colors.bgElevated};
   border: 1px solid ${({ theme }) => theme.colors.border};
+  min-width: 0;
 
   .name {
-    font-size: 0.75rem;
+    font-size: 0.73rem;
     color: ${({ theme }) => theme.colors.textMuted};
     font-weight: 600;
   }
 
   .val {
-    font-size: 1.05rem;
+    font-size: clamp(0.92rem, 3.6vw, 1.05rem);
     font-weight: 700;
     margin-top: 0.15rem;
+    overflow-wrap: anywhere;
   }
 `;
 

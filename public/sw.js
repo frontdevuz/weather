@@ -1,5 +1,6 @@
-const CACHE_VERSION = 'weatherly-v2';
+const CACHE_VERSION = 'weatherly-v3';
 const APP_SHELL_CACHE = `${CACHE_VERSION}-shell`;
+const ASSET_CACHE = `${CACHE_VERSION}-assets`;
 const DATA_CACHE = `${CACHE_VERSION}-data`;
 
 const SHELL_ASSETS = [
@@ -98,6 +99,23 @@ self.addEventListener('fetch', (event) => {
             return response;
           })
           .catch(() => caches.match('/index.html'))
+      );
+      return;
+    }
+
+    // Immutable hashed Vite build assets: cache-first for instant repeat loads
+    if (url.pathname.startsWith('/assets/')) {
+      event.respondWith(
+        caches.match(request).then((cached) => {
+          if (cached) return cached;
+          return fetch(request).then((response) => {
+            if (response.ok) {
+              const copy = response.clone();
+              caches.open(ASSET_CACHE).then((cache) => cache.put(request, copy));
+            }
+            return response;
+          });
+        })
       );
       return;
     }

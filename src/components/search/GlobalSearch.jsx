@@ -51,6 +51,11 @@ const Input = styled.input`
   &::placeholder {
     color: ${({ theme }) => theme.colors.textMuted};
   }
+
+  /* Prevent iOS Safari auto-zoom on focus */
+  @media (max-width: 640px) {
+    font-size: 16px;
+  }
 `;
 
 const IconBtn = styled.button`
@@ -83,8 +88,9 @@ const Dropdown = styled.div`
   left: 0;
   right: 0;
   z-index: 80;
-  max-height: 430px;
+  max-height: min(60vh, 430px);
   overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
   border-radius: var(--radius-md);
   background: ${({ theme }) => (theme.mode === 'dark' ? 'rgba(10, 18, 48, 0.96)' : 'rgba(255, 255, 255, 0.98)')};
   border: 1px solid ${({ theme }) => theme.colors.borderStrong};
@@ -161,6 +167,10 @@ const CoordTag = styled.span`
   font-size: 0.72rem;
   color: ${({ theme }) => theme.colors.textMuted};
   flex-shrink: 0;
+
+  @media (max-width: 420px) {
+    display: none;
+  }
 `;
 
 const EmptyMsg = styled.div`

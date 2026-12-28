@@ -24,11 +24,11 @@ const DayItem = styled.div`
 
 const DayButton = styled.button`
   width: 100%;
-  padding: 0.85rem 1rem;
+  padding: 0.8rem 0.9rem;
   display: grid;
-  grid-template-columns: 1.3fr auto auto 1fr auto;
+  grid-template-columns: minmax(0, 1.3fr) auto auto minmax(0, 1fr) auto;
   align-items: center;
-  gap: 0.75rem;
+  gap: 0.65rem;
   background: transparent;
   border: none;
   color: ${({ theme }) => theme.colors.textPrimary};
@@ -36,7 +36,9 @@ const DayButton = styled.button`
   text-align: left;
 
   @media (max-width: 640px) {
-    grid-template-columns: 1.2fr auto 1fr auto;
+    padding: 0.72rem 0.7rem;
+    gap: 0.45rem;
+    grid-template-columns: minmax(0, 1.3fr) auto auto auto;
     .hide-mobile {
       display: none;
     }

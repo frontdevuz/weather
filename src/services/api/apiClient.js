@@ -69,15 +69,16 @@ export async function fetchWithResilience(
     timeoutMs = 12000,
     validator,
     allowStaleOnError = true,
+    forceRefresh = false,
     headers = {},
   } = {}
 ) {
   const url = buildUrl(baseUrl, params);
   const resolvedCacheKey = cacheKey || url;
 
-  // Check fresh cache first
+  // Check fresh cache first (skip when forceRefresh is requested for live updates)
   const cached = await getCachedEntry(resolvedCacheKey);
-  if (cached && !cached.expired) {
+  if (!forceRefresh && cached && !cached.expired) {
     return {
       data: cached.data,
       meta: {

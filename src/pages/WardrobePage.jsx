@@ -44,8 +44,13 @@ const StyleCard = styled.div`
 
 const CatalogGrid = styled.div`
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
-  gap: 0.75rem;
+  grid-template-columns: repeat(auto-fill, minmax(132px, 1fr));
+  gap: 0.65rem;
+
+  @media (min-width: 640px) {
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 0.75rem;
+  }
 `;
 
 const CatalogTile = styled.div`
@@ -108,7 +113,7 @@ export function WardrobePage() {
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
       <div>
-        <h1 style={{ margin: '0 0 0.25rem', fontSize: '1.65rem' }}>{t('outfit.wardrobeTitle')}</h1>
+        <h1 style={{ margin: '0 0 0.25rem', fontSize: 'clamp(1.32rem, 4.5vw, 1.65rem)' }}>{t('outfit.wardrobeTitle')}</h1>
         <p style={{ margin: 0, opacity: 0.78, fontSize: '0.92rem' }}>{t('outfit.wardrobeSubtitle')}</p>
       </div>
 

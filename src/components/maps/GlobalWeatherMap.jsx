@@ -17,7 +17,7 @@ import { Badge, GlassCard, PillButton, SectionHeader, SectionTitle } from '../co
 const MapFrame = styled.div`
   position: relative;
   width: 100%;
-  height: clamp(300px, 50vh, 460px);
+  height: clamp(260px, 46vh, 460px);
   border-radius: var(--radius-lg);
   overflow: hidden;
   border: 1px solid ${({ theme }) => theme.colors.border};
@@ -28,6 +28,23 @@ const LayerBar = styled.div`
   flex-wrap: wrap;
   gap: 0.45rem;
   margin-bottom: 0.85rem;
+
+  @media (max-width: 640px) {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding-bottom: 0.3rem;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+
+    &::-webkit-scrollbar {
+      display: none;
+    }
+
+    button {
+      flex-shrink: 0;
+      white-space: nowrap;
+    }
+  }
 `;
 
 const NoticeBar = styled.div`

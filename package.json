@@ -2,7 +2,7 @@
   "name": "weatherly",
   "private": true,
   "version": "1.0.0",
-  "author": "Izzatillo Davlatov",
+  "author": "Davlatov Izzatillo",
   "type": "module",
   "scripts": {
     "dev": "vite",

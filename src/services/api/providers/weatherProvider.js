@@ -15,12 +15,13 @@ export async function fetchUnifiedWeatherBundle({
   location,
   forecastDays = 7,
   signal,
+  forceRefresh = false,
 }) {
   const { latitude, longitude } = location;
 
   const [forecastRes, aqiRes, elevationRes, openWeatherRes] = await Promise.allSettled([
-    fetchForecast({ latitude, longitude, forecastDays, signal }),
-    fetchAirQuality({ latitude, longitude, signal }),
+    fetchForecast({ latitude, longitude, forecastDays, signal, forceRefresh }),
+    fetchAirQuality({ latitude, longitude, signal, forceRefresh }),
     location.elevation === null || location.elevation === undefined
       ? fetchElevation({ latitude, longitude, signal })
       : Promise.resolve({ elevation: location.elevation, meta: null }),

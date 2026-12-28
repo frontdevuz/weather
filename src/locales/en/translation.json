@@ -16,7 +16,7 @@
   "status": {
     "online": "Live telemetry",
     "live": "LIVE",
-    "autoRefresh": "Auto-updates every 5m",
+    "autoRefresh": "Auto-updates every 2m",
     "localTime": "Local time",
     "offline": "Offline mode",
     "stale": "Cached data (may be outdated)",
@@ -458,7 +458,8 @@
     "privacy": "Privacy: Coordinates are used strictly for weather lookups and optional local preferences; no personal tracking.",
     "providers": "Providers",
     "authorLabel": "Crafted by",
-    "author": "Izzatillo Davlatov",
+    "author": "Davlatov Izzatillo",
+    "copyright": "All rights reserved.",
     "sourceCode": "Source Code"
   }
 }

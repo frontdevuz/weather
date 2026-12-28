@@ -1,6 +1,8 @@
 import styled from 'styled-components';
 
 export const GlassCard = styled.section`
+  min-width: 0;
+  max-width: 100%;
   background: ${({ theme }) => theme.colors.bgGlass};
   border: 1px solid ${({ theme }) => theme.colors.border};
   border-radius: var(--radius-lg);
@@ -16,7 +18,7 @@ export const GlassCard = styled.section`
   }
 
   @media (max-width: 640px) {
-    padding: ${({ $padding }) => $padding || '1rem'};
+    padding: ${({ $padding }) => $padding || '0.95rem'};
     border-radius: var(--radius-md);
     backdrop-filter: blur(10px);
     -webkit-backdrop-filter: blur(10px);
@@ -76,6 +78,10 @@ export const PillButton = styled.button`
   &:disabled {
     opacity: 0.55;
     cursor: not-allowed;
+  }
+
+  @media (max-width: 640px) {
+    min-height: ${({ $size }) => ($size === 'sm' ? '34px' : '40px')};
   }
 `;
 

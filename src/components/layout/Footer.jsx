@@ -99,10 +99,9 @@ export function Footer() {
           <SmallText>{t('footer.privacy')}</SmallText>
           <AuthorBadge>
             <span>© {new Date().getFullYear()}</span>
+            <strong>{t('footer.author')}</strong>
             <span>•</span>
-            <span>
-              {t('footer.authorLabel')}: <strong>{t('footer.author')}</strong>
-            </span>
+            <span>{t('footer.copyright')}</span>
             <span>•</span>
             <a href="https://github.com/frontdevuz/weather" target="_blank" rel="noreferrer">
               GitHub

@@ -92,12 +92,12 @@ export function ExplorerPage() {
   return (
     <ExplorerGrid>
       <div>
-        <h1 style={{ margin: '0 0 0.25rem', fontSize: '1.65rem' }}>{t('explorer.title')}</h1>
+        <h1 style={{ margin: '0 0 0.25rem', fontSize: 'clamp(1.32rem, 4.5vw, 1.65rem)' }}>{t('explorer.title')}</h1>
         <p style={{ margin: 0, opacity: 0.78, fontSize: '0.92rem' }}>{t('explorer.subtitle')}</p>
       </div>
 
       <SelectedBanner>
-        <div style={{ display: 'flex', alignItems: 'center', gap: '0.85rem' }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '0.85rem', minWidth: 0, flex: '1 1 220px' }}>
           <WeatherIcon icon={weather?.current?.icon} isDay={weather?.current?.isDay ?? true} size={36} />
           <div>
             <div style={{ fontSize: '0.75rem', opacity: 0.7, textTransform: 'uppercase', fontWeight: 700 }}>
