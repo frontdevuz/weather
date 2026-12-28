@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="128" y2="128" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#070d24"/>
+      <stop offset="55%" stop-color="#141e4d"/>
+      <stop offset="100%" stop-color="#3b2678"/>
+    </linearGradient>
+    <radialGradient id="sun" cx="0.38" cy="0.38" r="0.55">
+      <stop offset="0%" stop-color="#fff4b8"/>
+      <stop offset="55%" stop-color="#fbbf24"/>
+      <stop offset="100%" stop-color="#f97316"/>
+    </radialGradient>
+    <linearGradient id="cloud" x1="30" y1="54" x2="104" y2="96" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.98"/>
+      <stop offset="100%" stop-color="#93c5fd" stop-opacity="0.9"/>
+    </linearGradient>
+  </defs>
+  <rect width="128" height="128" rx="28" fill="url(#bg)"/>
+  <circle cx="48" cy="48" r="24" fill="url(#sun)"/>
+  <circle cx="48" cy="48" r="30" stroke="#fbbf24" stroke-opacity="0.3" stroke-width="2" stroke-dasharray="6 6"/>
+  <path d="M40 88h48c10 0 18-7.5 18-17 0-8.8-6.8-16-15.4-16.9C87.8 42.3 77.2 34 64.5 34c-13.9 0-25.3 10.6-26.6 24.2C29.8 59.5 24 66.4 24 74.7 24 82 31.2 88 40 88z" fill="url(#cloud)"/>
+  <path d="M46 98l-4 10M64 98l-4 10M82 98l-4 10" stroke="#38bdf8" stroke-width="4" stroke-linecap="round"/>
+</svg>

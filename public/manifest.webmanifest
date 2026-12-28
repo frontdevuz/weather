@@ -1,0 +1,20 @@
+{
+  "name": "WEATHERLY — Global 3D Weather Intelligence",
+  "short_name": "WEATHERLY",
+  "description": "Feel the Weather. Dress Smarter. Global 3D weather intelligence, smart outfit advisor, environmental monitoring, and travel planner.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#060b1e",
+  "theme_color": "#0b1334",
+  "categories": ["weather", "lifestyle", "navigation", "travel"],
+  "icons": [
+    {
+      "src": "/icons/weatherly-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+export const queryKeys = {
+  forecast: (lat, lon, days = 7) => ['weather', 'forecast', Number(lat).toFixed(3), Number(lon).toFixed(3), days],
+  airQuality: (lat, lon) => ['weather', 'air-quality', Number(lat).toFixed(3), Number(lon).toFixed(3)],
+  elevation: (lat, lon) => ['weather', 'elevation', Number(lat).toFixed(3), Number(lon).toFixed(3)],
+  marine: (lat, lon) => ['weather', 'marine', Number(lat).toFixed(3), Number(lon).toFixed(3)],
+  flood: (lat, lon) => ['weather', 'flood', Number(lat).toFixed(3), Number(lon).toFixed(3)],
+  archive: (lat, lon, startDate, endDate) => [
+    'weather',
+    'archive',
+    Number(lat).toFixed(3),
+    Number(lon).toFixed(3),
+    startDate,
+    endDate,
+  ],
+  climate: (lat, lon, startDate, endDate) => [
+    'weather',
+    'climate',
+    Number(lat).toFixed(3),
+    Number(lon).toFixed(3),
+    startDate,
+    endDate,
+  ],
+  geocoding: (query, lang) => ['geocoding', 'search', query.trim().toLowerCase(), lang],
+  reverseGeocoding: (lat, lon, lang) => ['geocoding', 'reverse', Number(lat).toFixed(3), Number(lon).toFixed(3), lang],
+  alerts: (lat, lon, countryCode) => ['alerts', Number(lat).toFixed(2), Number(lon).toFixed(2), countryCode || ''],
+  comparison: (coordsList) => ['comparison', ...coordsList.map((c) => `${Number(c.latitude).toFixed(2)},${Number(c.longitude).toFixed(2)}`)],
+};

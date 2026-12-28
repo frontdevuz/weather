@@ -1,0 +1,53 @@
+export const darkTheme = {
+  mode: 'dark',
+  colors: {
+    bgPrimary: '#050a1e',
+    bgSecondary: '#0b1437',
+    bgElevated: 'rgba(13, 23, 62, 0.72)',
+    bgGlass: 'rgba(15, 27, 74, 0.56)',
+    bgGlassHover: 'rgba(24, 41, 102, 0.72)',
+    border: 'rgba(148, 163, 255, 0.18)',
+    borderStrong: 'rgba(96, 165, 250, 0.4)',
+    textPrimary: '#f8fafc',
+    textSecondary: '#cbd5e1',
+    textMuted: '#94a3b8',
+    accentBlue: '#38bdf8',
+    accentElectric: '#3b82f6',
+    accentPurple: '#a855f7',
+    accentAmber: '#fbbf24',
+    success: '#22c55e',
+    warning: '#f59e0b',
+    danger: '#ef4444',
+  },
+  shadows: {
+    card: '0 20px 50px rgba(2, 6, 23, 0.55)',
+    glow: '0 0 36px rgba(56, 189, 248, 0.18)',
+  },
+};
+
+export const lightTheme = {
+  mode: 'light',
+  colors: {
+    bgPrimary: '#eef4ff',
+    bgSecondary: '#dbe8ff',
+    bgElevated: 'rgba(255, 255, 255, 0.82)',
+    bgGlass: 'rgba(255, 255, 255, 0.68)',
+    bgGlassHover: 'rgba(255, 255, 255, 0.9)',
+    border: 'rgba(30, 58, 138, 0.14)',
+    borderStrong: 'rgba(37, 99, 235, 0.38)',
+    textPrimary: '#0f172a',
+    textSecondary: '#334155',
+    textMuted: '#64748b',
+    accentBlue: '#0284c7',
+    accentElectric: '#2563eb',
+    accentPurple: '#7c3aed',
+    accentAmber: '#d97706',
+    success: '#16a34a',
+    warning: '#d97706',
+    danger: '#dc2626',
+  },
+  shadows: {
+    card: '0 16px 42px rgba(15, 23, 42, 0.10)',
+    glow: '0 0 30px rgba(37, 99, 235, 0.12)',
+  },
+};
